@@ -1,0 +1,8 @@
+{
+  // Help Solidity extensions locate packages in node_modules
+  "solidity.packageDefaultDependenciesDirectory": "node_modules",
+  "solidity.packageDefaultDependenciesContractsDirectory": "",
+  // Use local compiler version installed in node_modules if available
+  "solidity.defaultCompiler": "localNodeModule",
+  "solidity.compileUsingRemoteVersion": "0.8.19"
+}

@@ -1,0 +1,49 @@
+'use client'
+
+import { Button } from '@/components/ui/button'
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card'
+import { Input } from '@/components/ui/input'
+import { Label } from '@/components/ui/label'
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
+import { useToast } from '@/hooks/use-toast'
+import { useAuth } from '@/components/auth-provider'
+import { ShieldCheck, Wallet } from 'lucide-react'
+import { useRouter } from 'next/navigation'
+import { useState } from 'react'
+import { db } from '@/lib/in-memory-db'
+
+export default function LoginPage() {
+  const router = useRouter()
+  const { toast } = useToast()
+  const [activeTab, setActiveTab] = useState('voter')
+
+  // Get users from the shared in-memory database
+  const voters = db.getVoters()
+  const admins = db.getAdmins()
+
+  // Login States
+  const [voterId, setVoterId] = useState('')
+  const [voterPassword, setVoterPassword] = useState('')
+  const [adminEmail, setAdminEmail] = useState('')
+  const [adminPassword, setAdminPassword] = useState('')
+
+  // Voter Registration States
+  const [isRegisteringVoter, setIsRegisteringVoter] = useState(false)
+  const [newVoterId, setNewVoterId] = useState('')
+  const [newVoterEmail, setNewVoterEmail] = useState('')
+  const [newVoterPassword, setNewVoterPassword] = useState('')
+  const [confirmPassword, setConfirmPassword] = useState('')
+
+  // Admin Registration States
+  const [isRegisteringAdmin, setIsRegisteringAdmin] = useState(false)
+  const [newAdminEmail, setNewAdminEmail] = useState('')
+  const [newAdminPassword, setNewAdminPassword] = useState('')
+  const [confirmAdminPassword, setConfirmAdminPassword] = useState('')
+
+n}
